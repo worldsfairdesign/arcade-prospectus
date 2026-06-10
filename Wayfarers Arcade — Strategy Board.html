@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/world/Downloads/wayfarers-strategy-board-v3_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayfarers Arcade — Strategy Board</title>
+<link href="./Wayfarers Arcade — Strategy Board_files/css2" rel="stylesheet">
+<style>
+:root{--green:#14342B;--green-2:#1E4639;--gold:#C2A14D;--gold-soft:#E3D4A8;--umber:#8C3B2E;--navy:#26415E;--paper:#F7F3E8;--ink:#22251F;--rule:#D9CFB4;--neg:#A23B2E;--pos:#2F6B4F;--warn:#7a6200;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:15px;line-height:1.55}
+.ui{font-family:'Josefin Sans',sans-serif}
+header{background:var(--green);color:var(--gold-soft);padding:32px 26px 24px;border-bottom:5px solid var(--gold)}
+header .ey{font-family:'Josefin Sans',sans-serif;text-transform:uppercase;letter-spacing:.26em;font-size:11px;color:var(--gold)}
+header h1{font-size:clamp(20px,3.5vw,34px);font-weight:700;margin:7px 0 5px;color:#F4ECD7}
+header p{max-width:760px;font-size:13.5px;font-style:italic;color:#CDC3A0}
+nav{background:var(--green-2);display:flex;flex-wrap:wrap;border-bottom:1px solid var(--gold)}
+nav button{font-family:'Josefin Sans',sans-serif;background:none;border:none;color:#D8CFAE;padding:13px 18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-bottom:3px solid transparent}
+nav button:hover{color:#fff}
+nav button.active{color:var(--gold);border-bottom-color:var(--gold)}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
+section.view{display:none}
+section.view.active{display:block}
+h2{font-size:21px;margin:5px 0 3px}
+.lede{font-style:italic;color:#5A5848;max-width:780px;margin-bottom:18px;font-size:13.5px}
+.sdiv{font-family:'Josefin Sans',sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);border-bottom:1px solid var(--rule);padding-bottom:5px;margin:20px 0 10px}
+
+.etabs{display:flex;gap:7px;margin:14px 0 10px;flex-wrap:wrap}
+.etabs button{font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding:7px 16px;border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.etabs button.active{background:var(--green);color:var(--gold-soft)}
+.canvas{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:5px}
+.bl{background:#FFFDF6;border:1px solid var(--rule);padding:11px 12px;min-height:135px}
+.bl h3{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:8px}
+.bl ul{list-style:none}
+.bl li{font-size:12px;padding:2px 0 2px 12px;position:relative;line-height:1.35}
+.bl li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--gold)}
+.bl li.f::before{background:var(--umber)}
+.bl li.f{font-weight:700}
+.kp{grid-column:1/3;grid-row:1/3}.ka{grid-column:3/5;grid-row:1}.kr{grid-column:3/5;grid-row:2}
+.vp{grid-column:5/7;grid-row:1/3;background:#FBF6E4;border-color:var(--gold)}
+.cr{grid-column:7/9;grid-row:1}.ch{grid-column:7/9;grid-row:2}.cs{grid-column:9/11;grid-row:1/3}
+.co{grid-column:1/6;grid-row:3;min-height:95px;background:#F6EFE3}
+.re{grid-column:6/11;grid-row:3;min-height:95px;background:#F2F4EC}
+.cnote{margin-top:11px;font-size:12.5px;font-style:italic;color:#6A6754;max-width:820px}
+@media(max-width:860px){.canvas{grid-template-columns:1fr 1fr}.kp,.ka,.kr,.vp,.cr,.ch,.cs,.co,.re{grid-column:auto;grid-row:auto}.vp,.co,.re{grid-column:1/3}}
+
+/* flow svg */
+.flow-wrap{background:#FFFDF6;border:1px solid var(--rule);padding:20px 12px}
+.flow-wrap svg{width:100%;height:auto;display:block}
+
+/* investment */
+.mb{background:var(--green);color:var(--gold-soft);padding:15px;margin:12px 0;font-family:'Josefin Sans',sans-serif;font-size:12.5px;line-height:1.7}
+.mb .r{display:flex;justify-content:space-between;border-bottom:1px solid rgba(194,161,77,.22);padding:4px 0}
+.mb .r:last-child{border-bottom:none;font-weight:700;color:var(--gold)}
+.mb .lb{color:#CDC3A0}
+.tt{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+.tt th{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:.09em;text-transform:uppercase;background:var(--green);color:var(--gold-soft);padding:7px 9px;text-align:left}
+.tt td{padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.4}
+.tt td.n{text-align:right;font-weight:700;font-family:'Josefin Sans',sans-serif;white-space:nowrap}
+.tt td.ok{color:var(--pos);font-family:'Josefin Sans',sans-serif;font-size:11.5px}
+.tt td.no{color:var(--neg);font-family:'Josefin Sans',sans-serif;font-size:11.5px}
+.vb{border-left:4px solid var(--gold);padding:13px 15px;background:#FFFDF6;margin:12px 0;font-size:13.5px;max-width:840px}
+.vb strong{font-family:'Josefin Sans',sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px;color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+
+/* cashflow */
+.cfg{display:grid;grid-template-columns:272px 1fr;gap:20px}
+@media(max-width:860px){.cfg{grid-template-columns:1fr}}
+.ctrl{background:#FFFDF6;border:1px solid var(--rule);padding:14px}
+.ctrl h3{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:10px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.ctrl .sg{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin:10px 0 6px}
+.ctl{margin-bottom:11px}
+.ctl label{font-family:'Josefin Sans',sans-serif;font-size:11.5px;display:flex;justify-content:space-between;margin-bottom:3px}
+.ctl label output{font-weight:700;color:var(--umber)}
+input[type=range]{width:100%;accent-color:var(--green)}
+.scbtns{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.scbtns button{flex:1;font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 3px;border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;min-width:52px}
+.scbtns button.active{background:var(--green);color:var(--gold-soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+@media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#FFFDF6;border:1px solid var(--rule);padding:9px}
+.kpi .lb{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#7A7560}
+.kpi .vl{font-size:17px;font-weight:700;margin-top:3px}
+.kpi .vl.neg{color:var(--neg)}.kpi .vl.pos{color:var(--pos)}.kpi .vl.warn{color:var(--warn)}
+.chbox{background:#FFFDF6;border:1px solid var(--rule);padding:12px;margin-bottom:12px}
+.chbox h4{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:7px}
+table.cf{width:100%;border-collapse:collapse;font-size:11.5px;background:#FFFDF6}
+table.cf th{font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;background:var(--green);color:var(--gold-soft);padding:6px 7px;text-align:right;font-weight:600}
+table.cf th:first-child{text-align:left}
+table.cf td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--rule)}
+table.cf td:first-child{text-align:left;font-family:'Josefin Sans',sans-serif;font-size:10.5px}
+table.cf tr.sec td{background:#F6EFE3;font-family:'Josefin Sans',sans-serif;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#7a6540;padding:3px 7px}
+table.cf tr.tot td{font-weight:700;border-top:2px solid var(--green)}
+table.cf tr.br td{background:#f0f3f8}
+td.neg{color:var(--neg)}td.pos{color:var(--pos)}
+.cnbox{margin-top:10px;font-size:12.5px;font-style:italic;color:#6A6754;border-left:3px solid var(--umber);padding-left:11px;max-width:760px}
+.disc{margin-top:18px;font-size:11px;color:#8A8570;font-style:italic;max-width:800px}
+footer{background:var(--green);color:#9FA98E;text-align:center;padding:14px;font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <div class="ey">Wayfarers Arcade · Southport · Strategy Board</div>
+  <h1>A Heritage Campus, Not a Grant Project</h1>
+  <p>Three businesses, a five-year rent-free option, and a freehold purchase option at the end of it. The commercial life of a restored Victorian arcade funds and showcases its repair.</p>
+</header>
+<nav class="ui">
+  <button class="active" data-view="canvas">Business Model Canvas</button>
+  <button data-view="flow">Structure &amp; Value Flows</button>
+  <button data-view="invest">The Investment</button>
+  <button data-view="cash" class="">Cashflow Model</button>
+  <button data-view="guide">Phases &amp; Decision Points</button>
+</nav>
+<main>
+
+<!-- CANVAS -->
+<section class="view active" id="canvas">
+  <h2>Strategyzer Business Model Canvas</h2>
+  <p class="lede">Three entities, each judged by its own economics. OpCo holds the operating concession and a 50% stake in PropCo. FixCo bids for works competitively, with no automatic entitlement.</p>
+  <div class="etabs ui">
+    <button class="active" data-entity="opco">OpCo — The Operating Company</button>
+    <button data-entity="propco">PropCo / LeaseCo</button>
+    <button data-entity="fixco">FixCo — Heritage Works</button>
+  </div>
+  <div class="canvas" id="cGrid"><div class="bl kp"><h3>Key Partners</h3><ul><li class="">PropCo (concession + 50% shareholding + rent roll income)</li><li class="">Caterers, wedding and event suppliers</li><li class="">Heritage contractors via FixCo</li><li class="">Local authority and licensing</li><li class="">Universities, councils, corporate networks</li></ul></div><div class="bl ka"><h3>Key Activities</h3><ul><li class="">Conference-first sales (Year 1 priority)</li><li class="">Wedding sales from Year 2 (longer cycle, higher value)</li><li class="">Event delivery, bar and hospitality operations</li><li class="">CRM pipeline: enquiry → deposit → booking → repeat</li><li class="">Marketing, programming and venue development</li></ul></div><div class="bl kr"><h3>Key Resources</h3><ul><li class="">Operating concession (10-yr, reviews at yrs 3/5/10)</li><li class="">50% shareholding in PropCo</li><li class="">Central kitchen and bar infrastructure (phased)</li><li class="">Brand, mailing list, CRM, booking systems</li><li class="">Dedicated sales hire — first and highest-priority spend</li></ul></div><div class="bl vp"><h3>Value Propositions</h3><ul><li class="f">Hire space inside a live Victorian arcade restoration — not a generic function room</li><li class="">Weddings and conferences with genuine heritage character</li><li class="">Integrated venue + catering + bar packages</li><li class="">The restoration story as the brand</li></ul></div><div class="bl cr"><h3>Customer Relationships</h3><ul><li class="">High-touch wedding sales journey</li><li class="">Account-managed conference and corporate clients</li><li class="">Repeat institutional relationships</li><li class="">Vendor and trader community</li></ul></div><div class="bl ch"><h3>Channels</h3><ul><li class="">Venue pack, website, wedding fairs</li><li class="">Corporate and university outreach</li><li class="">Eventbrite, Mailchimp, local press</li><li class="">Partner hotels and tourism channels</li></ul></div><div class="bl cs"><h3>Customer Segments</h3><ul><li class="f">Conference organisers and corporates — Year 1 priority</li><li class="f">Wedding couples — Year 2 priority</li><li class="">Universities, councils, charities, SMEs</li><li class="">Filmmakers and private hire (upside)</li><li class="">Workspace users, vendors, market traders</li></ul></div><div class="bl co"><h3>Cost Structure</h3><ul><li class="">Sales hire (Month 1 — the first spend)</li><li class="">Event delivery, bar and kitchen staff</li><li class="">Sustainable concession fee to PropCo — never a transfer of the rent cliff</li><li class="">Marketing, CRM, venue pack</li><li class="">Minimum venue works: toilets, AV, one event-ready space</li></ul></div><div class="bl re"><h3>Revenue Streams</h3><ul><li class="f">Conference and event days at £2k–£4k average — conference-first</li><li class="f">Wedding packages at £8k–£12k average from Year 2</li><li class="">Catering and bar margin (the Cripps lesson: venue hire alone is not the revenue)</li><li class="">50% of PropCo net rent roll income (~£50k p.a. — the floor)</li><li class="">Filming, markets, programming (selective upside)</li></ul></div></div>
+  <p class="cnote" id="cNote">OpCo is the commercial engine and the subject of the investment. It holds the operating concession and a 50% stake in PropCo, so it receives half the net rent roll (~£50k p.a.) before a single event is sold. Conference-first in Year 1: shorter lead times, weekday capacity, institutional demand. Weddings build from Year 2 on a 12–18 month sales cycle.</p>
+</section>
+
+<!-- FLOW -->
+<section class="view" id="flow">
+  <h2>Entity Structure &amp; Value Flows</h2>
+  <p class="lede">Panther Securities holds the freehold and has granted five rent-free years plus a purchase option at 12× rent. PropCo holds the leasehold. OpCo holds 50% of PropCo and the operating concession — which is why investment into OpCo carries both the trading upside and half the property story.</p>
+  <div class="flow-wrap">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Entity structure diagram">
+      <defs>
+        <marker id="aG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#C2A14D"></path></marker>
+        <marker id="aU" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#8C3B2E"></path></marker>
+        <marker id="aN" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#26415E"></path></marker>
+      </defs>
+
+      <!-- Panther -->
+      <rect x="350" y="14" width="300" height="74" fill="#F6EFE3" stroke="#6E5640" stroke-width="1.5"></rect>
+      <text x="500" y="38" text-anchor="middle" font-family="Josefin Sans" font-size="15" font-weight="700" fill="#22251F">Panther Securities plc</text>
+      <text x="500" y="56" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#6E5640">Freeholder · 5 yrs rent-free · rent to £400k (Yr 5) · £800k (Yr 10)</text>
+      <text x="500" y="74" text-anchor="middle" font-family="Josefin Sans" font-size="11" font-weight="600" fill="#8C3B2E">Purchase option: 12× rent from Year 10 (heads of terms)</text>
+
+      <!-- PropCo -->
+      <rect x="330" y="150" width="340" height="130" fill="#14342B" stroke="#C2A14D" stroke-width="2"></rect>
+      <text x="500" y="180" text-anchor="middle" font-family="Josefin Sans" font-size="17" font-weight="700" fill="#E3D4A8">PropCo / LeaseCo</text>
+      <text x="500" y="202" text-anchor="middle" font-family="Libre Baskerville" font-style="italic" font-size="11.5" fill="#CDC3A0">Holds the lease · estate strategy · rent roll £150k gross</text>
+      <text x="500" y="222" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#C2A14D">OpCo 50% · Duncan 25% · Theo 25%</text>
+      <text x="500" y="240" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#C2A14D">Arcade under 50% occupied — space held for events, or relet</text>
+      <text x="500" y="258" text-anchor="middle" font-family="Josefin Sans" font-size="10.5" fill="#CDC3A0">Distributes 50% of net rent roll income to OpCo</text>
+
+      <!-- OpCo -->
+      <rect x="60" y="360" width="400" height="140" fill="#8C3B2E" stroke="#C2A14D" stroke-width="2.5"></rect>
+      <text x="260" y="390" text-anchor="middle" font-family="Josefin Sans" font-size="17" font-weight="700" fill="#F4ECD7">OpCo — Operating Company</text>
+      <text x="260" y="412" text-anchor="middle" font-family="Libre Baskerville" font-style="italic" font-size="11.5" fill="#E9D9C8">Weddings · conferences · events · bars · hospitality</text>
+      <text x="260" y="432" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#E3D4A8">Owns brand, CRM, goodwill, bookings · holds 50% of PropCo</text>
+      <text x="260" y="452" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#E3D4A8">First proof point: £700k–£1.3m wedding/conference layer</text>
+      <text x="260" y="478" text-anchor="middle" font-family="Josefin Sans" font-size="11.5" font-weight="700" fill="#F4ECD7">← THE INVESTMENT ENTERS HERE</text>
+
+      <!-- FixCo -->
+      <rect x="600" y="360" width="340" height="140" fill="#26415E" stroke="#C2A14D" stroke-width="2"></rect>
+      <text x="770" y="390" text-anchor="middle" font-family="Josefin Sans" font-size="17" font-weight="700" fill="#F4ECD7">FixCo — Heritage Works</text>
+      <text x="770" y="412" text-anchor="middle" font-family="Libre Baskerville" font-style="italic" font-size="11.5" fill="#D7E0EC">Repair · maintenance · capital works delivery</text>
+      <text x="770" y="432" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#E3D4A8">Contractually separate · bids competitively</text>
+      <text x="770" y="452" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#E3D4A8">Related-party interests declared · no entitlement</text>
+      <text x="770" y="478" text-anchor="middle" font-family="Josefin Sans" font-size="10.5" fill="#D7E0EC">Fees only for work actually delivered</text>
+
+      <!-- lease line -->
+      <line x1="500" y1="88" x2="500" y2="148" stroke="#6E5640" stroke-width="2" marker-end="url(#aG)"></line>
+      <text x="514" y="118" font-family="Josefin Sans" font-size="11" fill="#6E5640">99-yr lease</text>
+
+      <!-- PropCo -> OpCo concession + income -->
+      <path d="M 380 280 C 320 310, 280 330, 255 358" fill="none" stroke="#C2A14D" stroke-width="2.5" marker-end="url(#aG)"></path>
+      <text x="160" y="310" font-family="Josefin Sans" font-size="11.5" font-weight="600" fill="#8a7330">Operating concession (10-yr)</text>
+      <text x="160" y="326" font-family="Josefin Sans" font-size="11" fill="#8a7330">+ 50% of net rent roll (~£50k p.a.)</text>
+
+      <!-- OpCo -> PropCo: 50% ownership + sustainable fee -->
+      <path d="M 320 358 C 360 330, 395 310, 440 282" fill="none" stroke="#8C3B2E" stroke-width="2.5" marker-end="url(#aU)"></path>
+      <text x="352" y="318" font-family="Josefin Sans" font-size="11.5" font-weight="600" fill="#8C3B2E">50% shareholding</text>
+      <text x="352" y="334" font-family="Josefin Sans" font-size="11" fill="#8C3B2E">+ sustainable concession fee</text>
+
+      <!-- PropCo -> FixCo -->
+      <path d="M 630 280 C 690 310, 730 330, 758 358" fill="none" stroke="#26415E" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#aN)"></path>
+      <text x="690" y="310" font-family="Josefin Sans" font-size="11.5" font-weight="600" fill="#26415E">Procured works</text>
+      <text x="690" y="326" font-family="Josefin Sans" font-size="10.5" fill="#26415E">competitive tender only</text>
+
+      <!-- customers -->
+      <rect x="60" y="546" width="400" height="40" fill="#F2F4EC" stroke="#2F6B4F" stroke-width="1.5"></rect>
+      <text x="260" y="571" text-anchor="middle" font-family="Josefin Sans" font-size="12" fill="#2F6B4F">Couples · conference organisers · corporates · universities · councils</text>
+      <line x1="260" y1="544" x2="260" y2="504" stroke="#2F6B4F" stroke-width="2" marker-end="url(#aG)" transform="rotate(180 260 524)"></line>
+      <text x="272" y="528" font-family="Josefin Sans" font-size="10.5" fill="#2F6B4F">bookings &amp; revenue</text>
+
+      <!-- funders -->
+      <rect x="600" y="546" width="340" height="40" fill="#F6EFE3" stroke="#6E5640" stroke-width="1.5"></rect>
+      <text x="770" y="571" text-anchor="middle" font-family="Josefin Sans" font-size="11.5" fill="#6E5640">Heritage funders (Historic England · NLHF · AHF) — accelerator, not the model</text>
+      <line x1="770" y1="544" x2="770" y2="504" stroke="#6E5640" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aG)" transform="rotate(180 770 524)"></line>
+    </svg>
+  </div>
+  <p class="cnbox">The bargain in one sentence: OpCo creates activity and holds half of PropCo, PropCo's leasehold rises in value as the estate improves, and FixCo earns fees only for work fairly won. The investor in OpCo holds the trading upside and half the property story in a single instrument.</p>
+</section>
+
+<!-- INVESTMENT -->
+<section class="view" id="invest">
+  <h2>The Investment</h2>
+  <p class="lede">£165,000 into OpCo, drawn in three tranches, each gated by an evidence milestone. Convertible loan notes at 10%, converting at a £700,000 valuation cap once the business has demonstrable revenue. No personal guarantees anywhere in the structure — by design.</p>
+
+  <div class="sdiv">What the money does</div>
+  <table class="tt">
+    <tbody><tr><th>Tranche</th><th>Amount</th><th>When</th><th>Purpose</th><th>Gate — drawn only if</th></tr>
+    <tr><td><strong>1</strong></td><td class="n">£45,000</td><td>Day 1</td><td>Transaction completion: legal fees, entity setup, lease and shareholder documentation</td><td>Entity structure documented cleanly, no personal guarantees</td></tr>
+    <tr><td><strong>2</strong></td><td class="n">£65,000</td><td>Month 3–4</td><td>The sales test: dedicated sales hire for 12 months, venue pack, CRM, marketing, minimum venue works</td><td>≥15 qualified enquiries in the first 90 days</td></tr>
+    <tr><td><strong>3</strong></td><td class="n">£55,000</td><td>Month 9–12</td><td>Scaling what works: second hire, further fit-out, working capital buffer</td><td>≥3 paid deposits, confirmed pipeline ≥£80k</td></tr>
+  </tbody></table>
+
+  <div class="two">
+    <div>
+      <div class="sdiv">The terms</div>
+      <div class="mb">
+        <div class="r"><span class="lb">Instrument</span><span>Convertible loan notes</span></div>
+        <div class="r"><span class="lb">Total facility</span><span>£165,000</span></div>
+        <div class="r"><span class="lb">Interest</span><span>10% p.a. on drawn balance</span></div>
+        <div class="r"><span class="lb">Interest over 18 months (avg drawn ~£110k)</span><span>£16,500</span></div>
+        <div class="r"><span class="lb">Conversion trigger</span><span>Qualifying round or 24 months</span></div>
+        <div class="r"><span class="lb">Valuation cap on conversion</span><span>£700,000 pre-money</span></div>
+        <div class="r"><span class="lb">Equity on full conversion</span><span>23.6% of OpCo</span></div>
+        <div class="r"><span class="lb">If not converted: repayable</span><span>£181,500</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sdiv">The floor that services it</div>
+      <div class="mb">
+        <div class="r"><span class="lb">Current gross rent roll (existing tenants)</span><span>£150,000</span></div>
+        <div class="r"><span class="lb">PropCo running costs (est.)</span><span>−£50,000</span></div>
+        <div class="r"><span class="lb">PropCo net distributable</span><span>£100,000</span></div>
+        <div class="r"><span class="lb">OpCo's 50% share</span><span>£50,000 p.a.</span></div>
+        <div class="r"><span class="lb">Monthly income to OpCo from rent roll</span><span>£4,167</span></div>
+        <div class="r"><span class="lb">Monthly note interest (avg drawn)</span><span>£917</span></div>
+        <div class="r"><span class="lb">Interest cover from existing income alone</span><span>4.5×</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vb"><strong>Why the floor matters</strong>The note interest is covered four and a half times over by income that already exists — the rent roll from current tenants. No event needs to be sold for the investor's coupon to be paid. The events business is tested on top of a floor, not instead of one. If the thesis fails at a gate, drawing stops, and the drawn amount is recoverable from PropCo refinancing against the leasehold.</div>
+
+  <div class="sdiv">The return mechanism</div>
+  <table class="tt">
+    <tbody><tr><th>Scenario</th><th>What happens</th><th>Investor outcome</th></tr>
+    <tr><td><strong>Thesis succeeds</strong></td><td>OpCo trading at £700k+ revenue by Year 3–4. Qualifying round or refinancing event values OpCo well above the cap.</td><td class="ok">Convert at £700k cap — equity worth substantially more than the note. Hold or sell into the round.</td></tr>
+    <tr><td><strong>Thesis modest</strong></td><td>OpCo trades at conservative levels. Estate improves, leasehold value rises, PropCo refinances at Year 4–5.</td><td class="ok">Notes repaid at face plus accrued interest (£181,500) from refinancing proceeds.</td></tr>
+    <tr><td><strong>Thesis fails early</strong></td><td>Gate 1 or 2 not passed. Drawing stops at £45k or £110k. Pivot to tenanted-building model.</td><td class="ok">Drawn amount plus interest repaid from PropCo income or refinancing. Loss limited to time, not capital.</td></tr>
+  </tbody></table>
+
+  <div class="vb"><strong>The long-term context</strong>The heads of terms with Panther Securities include a freehold purchase option at twelve times rent, exercisable from Year 10. If the operating model proves out and income builds, PropCo buys the freehold with a commercial mortgage before the major rent obligations bite — at which point the rent schedule becomes irrelevant, because the campus owns itself. The investor's equity in OpCo, which holds half of PropCo, participates in that outcome. The investment is not being asked to fund that purchase; it is being asked to fund the proof that makes it financeable.</div>
+</section>
+
+<!-- CASHFLOW -->
+<section class="view" id="cash">
+  <h2>Five-Year Cashflow Model</h2>
+  <p class="lede">Four scenarios. Recovery is the floor: PropCo rent roll income only, no events traded at all. Conservative, Base and Strong add the wedding and conference layer on a ramp toward the section 11 scenario table at maturity (Year 4). The Year 6 rent obligation is shown explicitly.</p>
+  <div class="cfg">
+    <div class="ctrl">
+      <h3>Scenario &amp; Assumptions</h3>
+      <div class="scbtns ui">
+        <button data-sc="rec" class="active">Recovery</button>
+        <button data-sc="cons" class="">Conservative</button>
+        <button class="" data-sc="base">Base</button>
+        <button data-sc="str" class="">Strong</button>
+      </div>
+      <div class="sg">PropCo income (50% flows to OpCo)</div>
+      <div class="ctl"><label class="ui">Gross rent roll<output id="oRR">£150,000</output></label><input type="range" id="rRR" min="80000" max="300000" step="5000" value="150000"></div>
+      <div class="ctl"><label class="ui">PropCo running costs<output id="oPC">£50,000</output></label><input type="range" id="rPC" min="20000" max="100000" step="5000" value="50000"></div>
+      <div class="sg">OpCo events (maturity = Year 4)</div>
+      <div class="ctl"><label class="ui">Weddings/yr<output id="oW">0</output></label><input type="range" id="rW" min="0" max="80" step="2" value="40"></div>
+      <div class="ctl"><label class="ui">Avg wedding revenue<output id="oWP">£8,000</output></label><input type="range" id="rWP" min="5000" max="15000" step="500" value="10000"></div>
+      <div class="ctl"><label class="ui">Conference days/yr<output id="oC">0</output></label><input type="range" id="rC" min="0" max="200" step="5" value="100"></div>
+      <div class="ctl"><label class="ui">Avg conference day<output id="oCP">£2,000</output></label><input type="range" id="rCP" min="1000" max="5000" step="250" value="3000"></div>
+      <div class="ctl"><label class="ui">Ancillary % of events<output id="oA">25%</output></label><input type="range" id="rA" min="0" max="60" step="5" value="25"></div>
+      <div class="ctl"><label class="ui">Direct cost %<output id="oG">45%</output></label><input type="range" id="rG" min="30" max="65" step="1" value="45"></div>
+      <div class="sg">OpCo overhead (Year 1 base, scales with ramp)</div>
+      <div class="ctl"><label class="ui">Year 1 team cost<output id="oS">£30,000</output></label><input type="range" id="rS" min="30000" max="200000" step="5000" value="80000"></div>
+      <div class="ctl"><label class="ui">Year 1 fixed overheads<output id="oO">£30,000</output></label><input type="range" id="rO" min="20000" max="150000" step="5000" value="60000"></div>
+      <div class="ctl"><label class="ui">Capital works Yrs 1–3 total<output id="oK">£0</output></label><input type="range" id="rK" min="0" max="400000" step="10000" value="80000"></div>
+      <div class="sg">Investment (convertible notes)</div>
+      <div class="ctl"><label class="ui">Total facility drawn<output id="oBr">£100,000</output></label><input type="range" id="rBr" min="0" max="250000" step="5000" value="165000"></div>
+      <div class="ctl"><label class="ui">Note interest rate<output id="oBrR">10%</output></label><input type="range" id="rBrR" min="6" max="15" step="1" value="10"></div>
+      <div class="ctl"><label class="ui">Year 6 rent<output id="oR6">£400,000</output></label><input type="range" id="rR6" min="200000" max="500000" step="25000" value="400000"></div>
+    </div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><div class="lb">PropCo → OpCo p.a.</div><div class="vl pos" id="kPP">£50k</div></div>
+        <div class="kpi"><div class="lb">Total revenue Yr 4</div><div class="vl" id="kEV">£50k</div></div>
+        <div class="kpi"><div class="lb">Cumulative end Yr 5</div><div class="vl neg" id="kCU">−£137k</div></div>
+        <div class="kpi"><div class="lb">Yr 6 after rent</div><div class="vl neg" id="kCL">−£465k</div></div>
+      </div>
+      <div class="chbox">
+        <h4>Annual net cashflow (bars) · Cumulative position (gold line) · Notes outstanding (dashed navy)</h4>
+        <svg id="chart" viewBox="0 0 740 290" width="100%" height="auto"><line x1="52" y1="262" x2="730" y2="262" stroke="#E8E0C8" stroke-width="1"></line><text x="48" y="266" text-anchor="end" font-family="Josefin Sans" font-size="10" fill="#8A8570">−£667k</text><line x1="52" y1="212.4" x2="730" y2="212.4" stroke="#E8E0C8" stroke-width="1"></line><text x="48" y="216.4" text-anchor="end" font-family="Josefin Sans" font-size="10" fill="#8A8570">−£511k</text><line x1="52" y1="162.8" x2="730" y2="162.8" stroke="#E8E0C8" stroke-width="1"></line><text x="48" y="166.8" text-anchor="end" font-family="Josefin Sans" font-size="10" fill="#8A8570">−£354k</text><line x1="52" y1="113.2" x2="730" y2="113.2" stroke="#E8E0C8" stroke-width="1"></line><text x="48" y="117.2" text-anchor="end" font-family="Josefin Sans" font-size="10" fill="#8A8570">−£198k</text><line x1="52" y1="63.6" x2="730" y2="63.6" stroke="#E8E0C8" stroke-width="1"></line><text x="48" y="67.6" text-anchor="end" font-family="Josefin Sans" font-size="10" fill="#8A8570">−£42k</text><line x1="52" y1="14" x2="730" y2="14" stroke="#E8E0C8" stroke-width="1"></line><text x="48" y="18" text-anchor="end" font-family="Josefin Sans" font-size="10" fill="#8A8570">£114k</text><line x1="52" y1="50.317460317460316" x2="730" y2="50.317460317460316" stroke="#9A937A" stroke-width="1.5"></line><rect x="88.5" y="45.77777777777778" width="40" height="4.539682539682538" fill="#2F6B4F" opacity="0.82"></rect><text x="108.5" y="282" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#22251F" font-weight="400">Yr 1</text><rect x="201.5" y="39.2063492063492" width="40" height="11.111111111111114" fill="#2F6B4F" opacity="0.82"></rect><text x="221.5" y="282" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#22251F" font-weight="400">Yr 2</text><rect x="314.5" y="50.317460317460316" width="40" height="17.777777777777786" fill="#A23B2E" opacity="0.82"></rect><text x="334.5" y="282" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#22251F" font-weight="400">Yr 3</text><rect x="427.5" y="50.317460317460316" width="40" height="20.634920634920633" fill="#A23B2E" opacity="0.82"></rect><text x="447.5" y="282" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#22251F" font-weight="400">Yr 4</text><rect x="540.5" y="50.317460317460316" width="40" height="20.634920634920633" fill="#A23B2E" opacity="0.82"></rect><text x="560.5" y="282" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#22251F" font-weight="400">Yr 5</text><rect x="653.5" y="50.317460317460316" width="40" height="147.6190476190476" fill="#A23B2E" opacity="1"></rect><text x="673.5" y="282" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="#A23B2E" font-weight="700">Yr 6 ⚠</text><path d="M 108.5 45.77777777777778 L221.5 34.66666666666667 L334.5 52.44444444444444 L447.5 73.07936507936509 L560.5 93.71428571428571 L673.5 241.33333333333334" fill="none" stroke="#C2A14D" stroke-width="3"></path><circle cx="108.5" cy="45.77777777777778" r="4" fill="#C2A14D" stroke="#FFFDF6" stroke-width="1.5"></circle><circle cx="221.5" cy="34.66666666666667" r="4" fill="#C2A14D" stroke="#FFFDF6" stroke-width="1.5"></circle><circle cx="334.5" cy="52.44444444444444" r="4" fill="#C2A14D" stroke="#FFFDF6" stroke-width="1.5"></circle><circle cx="447.5" cy="73.07936507936509" r="4" fill="#C2A14D" stroke="#FFFDF6" stroke-width="1.5"></circle><circle cx="560.5" cy="93.71428571428571" r="4" fill="#C2A14D" stroke="#FFFDF6" stroke-width="1.5"></circle><circle cx="673.5" cy="241.33333333333334" r="4" fill="#C2A14D" stroke="#FFFDF6" stroke-width="1.5"></circle><path d="M 108.5 58.888888888888886 L 221.5 82.06349206349206 L 334.5 82.06349206349206 L 447.5 82.06349206349206 L 560.5 82.06349206349206 L 673.5 82.06349206349206" fill="none" stroke="#26415E" stroke-width="2" stroke-dasharray="6 4"></path><rect x="56" y="14" width="10" height="10" fill="#2F6B4F"></rect><text x="70" y="23" font-family="Josefin Sans" font-size="10" fill="#22251F">Net cashflow</text><line x1="178" y1="19" x2="198" y2="19" stroke="#C2A14D" stroke-width="3"></line><text x="202" y="23" font-family="Josefin Sans" font-size="10" fill="#22251F">Cumulative</text><line x1="284" y1="19" x2="304" y2="19" stroke="#26415E" stroke-width="2" stroke-dasharray="5 3"></line><text x="308" y="23" font-family="Josefin Sans" font-size="10" fill="#22251F">Notes outstanding</text></svg>
+      </div>
+      <table class="cf" id="cfTable"><tbody><tr><th>£</th><th>Yr 1</th><th>Yr 2</th><th>Yr 3</th><th>Yr 4</th><th>Yr 5</th><th>Yr 6 ⚠</th></tr><tr class="sec"><td colspan="7">PropCo income (OpCo 50% share)</td></tr><tr><td>PropCo net → OpCo</td><td class="pos">£50k</td><td class="pos">£50k</td><td class="pos">£50k</td><td class="pos">£50k</td><td class="pos">£50k</td><td class="pos">£50k</td></tr><tr class="sec"><td colspan="7">OpCo events</td></tr><tr><td>Event revenue</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Ancillary revenue</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Direct costs</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td></tr><tr class="sec"><td colspan="7">OpCo overhead</td></tr><tr><td>Staff</td><td class="neg">−£30k</td><td class="neg">−£42k</td><td class="neg">−£54k</td><td class="neg">−£60k</td><td class="neg">−£60k</td><td class="neg">−£60k</td></tr><tr><td>Fixed overheads</td><td class="neg">−£30k</td><td class="neg">−£36k</td><td class="neg">−£42k</td><td class="neg">−£45k</td><td class="neg">−£45k</td><td class="neg">−£45k</td></tr><tr><td>Capital works</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td></tr><tr class="sec"><td colspan="7">Convertible notes</td></tr><tr class="br"><td>Drawn</td><td class="pos">+£27k</td><td class="pos">+£73k</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td></tr><tr class="br"><td>Interest accrued</td><td class="neg">−£3k</td><td class="neg">−£10k</td><td class="neg">−£10k</td><td class="neg">−£10k</td><td class="neg">−£10k</td><td class="neg">−£10k</td></tr><tr class="br"><td>Notes outstanding (end of year)</td><td>£27k</td><td>£100k</td><td>£100k</td><td>£100k</td><td>£100k</td><td>£100k</td></tr><tr class="sec"><td colspan="7">Rent obligation</td></tr><tr><td>Head rent</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="neg">−£400k</td></tr><tr class="tot"><td>Net cashflow</td><td class="pos">£14k</td><td class="pos">£35k</td><td class="neg">−£56k</td><td class="neg">−£65k</td><td class="neg">−£65k</td><td class="neg">−£465k</td></tr><tr class="tot"><td>Cumulative</td><td class="pos">£14k</td><td class="pos">£49k</td><td class="neg">−£7k</td><td class="neg">−£72k</td><td class="neg">−£137k</td><td class="neg">−£602k</td></tr></tbody></table>
+      <p class="cnbox" id="verdict" style="margin-top:12px">Cumulative deeply negative — the Recovery floor or a pivot applies. Tranches stop at any failed gate; the drawn amount is recoverable from PropCo refinancing, not from operating cashflow.</p>
+      <p class="cnbox" style="margin-top:10px;border-left-color:var(--navy)"><strong>Freehold option context:</strong> at Year 10 rent of £800k, the 12× option implies a £9.6m purchase price — but the price tracks the rent at exercise, and earlier purchase at a lower rent point means a lower price. The decision before the Year 6 cliff is: raise, refinance toward the option, renegotiate, or exit at improved leasehold value.</p>
+    </div>
+  </div>
+  <p class="disc">Recovery: OpCo events at zero, lean costs (£30k staff, £30k overhead), no capital works, £100k facility. Other scenarios use the section 11 scenario table at maturity with a ramp of 20% / 50% / 80% / 100% / 110%. Staff and overhead scale partially with the ramp. Note interest accrues on the drawn balance; the notes remain outstanding through the proving period and either convert at a qualifying round or are refinanced from PropCo around Year 4–5 — neither event hits operating cashflow, so neither is shown as a repayment line in this trading model. Illustrative only; not financial advice.</p>
+</section>
+
+<!-- GUIDE -->
+<section class="view" id="guide">
+  <h2>Phases &amp; Decision Points</h2>
+  <p class="lede">Each phase has a defined hypothesis, a cost to test it, a pass condition, and a named pivot if it fails. Investment tranches are drawn only at the gates. The rent roll floor services the note interest throughout.</p>
+  <table class="tt" style="margin-bottom:20px">
+    <tbody><tr><th>Phase</th><th>Period</th><th>Hypothesis</th><th>Cost</th><th>Pass</th><th>Fail → Pivot</th></tr>
+    <tr><td><strong>0</strong> Legal</td><td>Now</td><td>Can the entity architecture be documented with no personal exposure?</td><td class="n">£15–20k</td><td class="ok">Shareholder agreement, concession, reserved matters signed. No PGs.</td><td class="no">Resolve before any capital is drawn</td></tr>
+    <tr><td><strong>1</strong> Demand</td><td>Months 1–3</td><td>Does qualified demand exist for conferences and weddings before the building is fully ready?</td><td class="n">£8–12k</td><td class="ok">≥15 serious enquiries in 90 days; ≥3 reach a pricing conversation</td><td class="no">Pivot A: workspace-first. Tranche 2 not drawn.</td></tr>
+    <tr><td><strong>2</strong> Conversion</td><td>Months 3–9</td><td>Do enquiries convert at target prices for a building still being restored?</td><td class="n">£65k (T2)</td><td class="ok">≥3 paid deposits; pipeline ≥£80k; values within 15% of model</td><td class="no">Pivot B: anchor tenant. Tranche 3 not drawn.</td></tr>
+    <tr><td><strong>3</strong> Delivery</td><td>Months 9–18</td><td>Can the first 10 events be executed at margin?</td><td class="n">£55k (T3)</td><td class="ok">10 events delivered; gross margin ≥40%; repeat enquiries</td><td class="no">Review pricing, catering model, staffing before scaling</td></tr>
+    <tr><td><strong>4</strong> Investment case</td><td>Years 2–3</td><td>Do the accounts, bookings and systems support a valuation on evidence?</td><td class="n">Trading data</td><td class="ok">Revenue ≥£250k evidenced; conversion data; management capacity shown</td><td class="no">Hold at proven level; PropCo value still rising</td></tr>
+    <tr><td><strong>5</strong> Before the cliff</td><td>Years 4–5</td><td>Raise, refinance toward the freehold option, renegotiate, or exit?</td><td class="n">£10–20k advisory</td><td class="ok">Decision made from a position of evidence, before the £400k obligation</td><td class="no">Exit at improved leasehold value — the bounded option closes cleanly</td></tr>
+  </tbody></table>
+
+  <div class="sdiv">The three pivots if the sales thesis fails</div>
+  <div class="two" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="vb" style="margin:0"><strong>Pivot A — Workspace first</strong>Fill vacant units as managed workspace and studios. Full tenanting could reach £250–300k gross rent roll, a leasehold worth £2.5–3m at 10×. Notes repaid from PropCo refinancing.</div>
+    <div class="vb" style="margin:0"><strong>Pivot B — Anchor tenant</strong>Grant the operating concession to an established operator on a turnover licence. PropCo receives licence income; the leasehold improves; notes repaid over 3–4 years from licence income.</div>
+    <div class="vb" style="margin:0"><strong>Pivot C — Heritage exit</strong>Assign the leasehold before the rent cliff. At improved estate condition it could trade at £1.5–2.5m. Notes repaid from proceeds. Clean exit, no personal liability.</div>
+  </div>
+</section>
+
+</main>
+<footer>Wayfarers Arcade · Strategy Board · PropCo / OpCo / FixCo · Not legal or financial advice</footer>
+
+<script>
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    document.querySelectorAll('section.view').forEach(s=>s.classList.remove('active'));
+    document.getElementById(b.dataset.view).classList.add('active');
+  });
+});
+
+const CV={
+opco:{
+  note:"OpCo is the commercial engine and the subject of the investment. It holds the operating concession and a 50% stake in PropCo, so it receives half the net rent roll (~£50k p.a.) before a single event is sold. Conference-first in Year 1: shorter lead times, weekday capacity, institutional demand. Weddings build from Year 2 on a 12–18 month sales cycle.",
+  kp:["PropCo (concession + 50% shareholding + rent roll income)","Caterers, wedding and event suppliers","Heritage contractors via FixCo","Local authority and licensing","Universities, councils, corporate networks"],
+  ka:["Conference-first sales (Year 1 priority)","Wedding sales from Year 2 (longer cycle, higher value)","Event delivery, bar and hospitality operations","CRM pipeline: enquiry → deposit → booking → repeat","Marketing, programming and venue development"],
+  kr:["Operating concession (10-yr, reviews at yrs 3/5/10)","50% shareholding in PropCo","Central kitchen and bar infrastructure (phased)","Brand, mailing list, CRM, booking systems","Dedicated sales hire — first and highest-priority spend"],
+  vp:[{t:"Hire space inside a live Victorian arcade restoration — not a generic function room",f:1},{t:"Weddings and conferences with genuine heritage character"},{t:"Integrated venue + catering + bar packages"},{t:"The restoration story as the brand"}],
+  cr:["High-touch wedding sales journey","Account-managed conference and corporate clients","Repeat institutional relationships","Vendor and trader community"],
+  ch:["Venue pack, website, wedding fairs","Corporate and university outreach","Eventbrite, Mailchimp, local press","Partner hotels and tourism channels"],
+  cs:[{t:"Conference organisers and corporates — Year 1 priority",f:1},{t:"Wedding couples — Year 2 priority",f:1},{t:"Universities, councils, charities, SMEs"},{t:"Filmmakers and private hire (upside)"},{t:"Workspace users, vendors, market traders"}],
+  co:["Sales hire (Month 1 — the first spend)","Event delivery, bar and kitchen staff","Sustainable concession fee to PropCo — never a transfer of the rent cliff","Marketing, CRM, venue pack","Minimum venue works: toilets, AV, one event-ready space"],
+  re:[{t:"Conference and event days at £2k–£4k average — conference-first",f:1},{t:"Wedding packages at £8k–£12k average from Year 2",f:1},{t:"Catering and bar margin (the Cripps lesson: venue hire alone is not the revenue)"},{t:"50% of PropCo net rent roll income (~£50k p.a. — the floor)"},{t:"Filming, markets, programming (selective upside)"}]
+},
+propco:{
+  note:"PropCo holds the 99-year lease from Panther Securities and the heads-of-terms purchase option at 12× rent from Year 10. Ownership: OpCo 50%, Duncan 25%, Theo 25%. The arcade is under 50% occupied — deliberately in part, because vacant space is held for event use, but every unit could also be relet. PropCo wins when OpCo makes the estate more valuable; it does not own OpCo's brand or goodwill.",
+  kp:["Panther Securities (freeholder, rent schedule, purchase option)","OpCo (anchor operator and 50% shareholder)","FixCo and contractors (procured competitively)","Heritage funders: Historic England, NLHF, AHF","Insurers and compliance advisers"],
+  ka:["Estate strategy: which units to relet, which to hold for events","Lease, licence and service-charge management","Compliance, insurance and safety","Procuring restoration and capital works","Managing the freehold option: income building, timing"],
+  kr:["99-year leasehold from Panther Securities","Freehold purchase option at 12× rent (heads of terms)","Grade II listed Victorian arcade fabric","£150k gross rent roll — at risk but replaceable","Shareholder agreement with reserved matters"],
+  vp:[{t:"A bounded option: five rent-free years to prove income before the £400k obligation",f:1},{t:"Freehold purchase option — the prize that neutralises the rent schedule"},{t:"Floor scenario: full tenanting at £300k+ income, leasehold worth £3m+ without events"},{t:"Rising leasehold value as estate improves"}],
+  cr:["Long-term tenant relationships","Formal concession reviews at years 3, 5 and 10","Shareholder governance and reserved matters","Aligned interest with Panther in an activated estate"],
+  ch:["Direct lettings and agents","Concession agreement with OpCo","Heritage funding applications","Refinancing lenders (Year 4–5)"],
+  cs:[{t:"OpCo (concession-holder and shareholder)",f:1},{t:"Existing commercial tenants (£150k rent roll)"},{t:"Heritage funders (accelerator, not the model)"},{t:"Commercial mortgage lender at Year 4–5"}],
+  co:["Head rent: £0 years 1–5, then £400k, rising to £800k by Year 10","Estate compliance, insurance, professional fees (~£50k p.a.)","Capital works (procured)","Governance and shareholder agreement maintenance"],
+  re:[{t:"Tenant rents and service charges (£150k gross)",f:1},{t:"Concession fee from OpCo (market-rational)"},{t:"Leasehold capital appreciation — the primary long-term value",f:1},{t:"Heritage grants as accelerator only"}]
+},
+fixco:{
+  note:"FixCo is a contractor, not an entitlement. The more heritage funding is involved, the more important demonstrable market competitiveness becomes. Related-party interests are declared upfront; work is won on merit; budgets for grant-funded restoration are kept separate from operating subsidies.",
+  kp:["PropCo (client, via tender)","Heritage funders and their procurement rules","Conservation officers and Historic England","Specialist heritage subcontractors","Craft and training partners"],
+  ka:["Heritage repair, restoration and maintenance delivery","Competitive bidding, scoping, documentation","Contractor procurement and supervision","Value-for-money evidence for funders"],
+  kr:["Heritage skills and trade network","Project management capability","Track record on listed fabric","Transparent pricing and documented scopes"],
+  vp:[{t:"Market-rate heritage works with declared interests and full transparency",f:1},{t:"Restoration that raises PropCo value and OpCo sellability"},{t:"Funder-compliant procurement and reporting"}],
+  cr:["Contract-by-contract engagements","Declared related-party protocol","Performance against documented scopes"],
+  ch:["Competitive tenders and quotes","PropCo procurement process","Funder-approved contractor lists"],
+  cs:[{t:"PropCo (estate works)",f:1},{t:"Grant-funded restoration programmes"},{t:"Potentially third-party heritage clients"}],
+  co:["Labour and subcontractors","Materials and specialist trades","Plant, insurance, warranties","Bid and compliance costs"],
+  re:[{t:"Fees for actual work delivered — no automatic entitlement",f:1},{t:"Project management fees"},{t:"Maintenance contracts, fairly won"}]
+}};
+
+const BD=[["kp","Key Partners","kp"],["ka","Key Activities","ka"],["kr","Key Resources","kr"],["vp","Value Propositions","vp"],["cr","Customer Relationships","cr"],["ch","Channels","ch"],["cs","Customer Segments","cs"],["co","Cost Structure","co"],["re","Revenue Streams","re"]];
+function renderCanvas(k){
+  const d=CV[k],g=document.getElementById('cGrid');g.innerHTML='';
+  BD.forEach(([key,title,cls])=>{
+    const div=document.createElement('div');div.className='bl '+cls;
+    const items=d[key].map(it=>typeof it==='string'?{t:it}:it);
+    div.innerHTML='<h3>'+title+'</h3><ul>'+items.map(i=>'<li class="'+(i.f?'f':'')+'">'+i.t+'</li>').join('')+'</ul>';
+    g.appendChild(div);
+  });
+  document.getElementById('cNote').textContent=d.note;
+}
+document.querySelectorAll('.etabs button').forEach(b=>{
+  b.addEventListener('click',()=>{document.querySelectorAll('.etabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderCanvas(b.dataset.entity);});
+});
+renderCanvas('opco');
+
+/* cashflow */
+const $=id=>document.getElementById(id);
+const fmt=n=>{const s=n<0?'−':'';n=Math.abs(n);return s+'£'+(n>=1e6?(n/1e6).toFixed(2)+'m':Math.round(n/1000)+'k');};
+const fmtF=n=>'£'+n.toLocaleString('en-GB');
+const SC={
+  rec:{w:0,wp:8000,c:0,cp:2000,s:30000,o:30000,k:0,br:100000,brr:10},
+  cons:{w:20,wp:8000,c:60,cp:2000,s:80000,o:60000,k:80000,br:165000,brr:10},
+  base:{w:40,wp:10000,c:100,cp:3000,s:80000,o:60000,k:80000,br:165000,brr:10},
+  str:{w:60,wp:12000,c:150,cp:4000,s:80000,o:60000,k:80000,br:165000,brr:10}
+};
+const CTLS=[['rRR','oRR',v=>fmtF(+v)],['rPC','oPC',v=>fmtF(+v)],['rW','oW',v=>v],['rWP','oWP',v=>fmtF(+v)],['rC','oC',v=>v],['rCP','oCP',v=>fmtF(+v)],['rA','oA',v=>v+'%'],['rG','oG',v=>v+'%'],['rS','oS',v=>fmtF(+v)],['rO','oO',v=>fmtF(+v)],['rK','oK',v=>fmtF(+v)],['rBr','oBr',v=>fmtF(+v)],['rBrR','oBrR',v=>v+'%'],['rR6','oR6',v=>fmtF(+v)]];
+CTLS.forEach(([r,o,f])=>{$(r).addEventListener('input',()=>{$(o).textContent=f($(r).value);recalc();});});
+document.querySelectorAll('.scbtns button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.scbtns button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    const s=SC[b.dataset.sc];
+    $('rW').value=s.w;$('rWP').value=s.wp;$('rC').value=s.c;$('rCP').value=s.cp;
+    $('rS').value=s.s;$('rO').value=s.o;$('rK').value=s.k;$('rBr').value=s.br;$('rBrR').value=s.brr;
+    CTLS.forEach(([r,o,f])=>{$(o).textContent=f($(r).value);});recalc();
+  });
+});
+const ER=[0.20,0.50,0.80,1.00,1.10,1.10];
+const SR=[1.0,1.4,1.8,2.0,2.0,2.0];
+const OR=[1.0,1.2,1.4,1.5,1.5,1.5];
+
+function recalc(){
+  const rr=+$('rRR').value,pc=+$('rPC').value;
+  const propNet=(rr-pc)*0.5;
+  const w=+$('rW').value,wp=+$('rWP').value,c=+$('rC').value,cp=+$('rCP').value;
+  const anc=+$('rA').value/100,cogs=+$('rG').value/100;
+  const s1=+$('rS').value,o1=+$('rO').value,kT=+$('rK').value;
+  const br=+$('rBr').value,brr=+$('rBrR').value/100,r6=+$('rR6').value;
+  const evM=w*wp+c*cp;
+  const capex=[kT*0.5,kT*0.35,kT*0.15,0,0,0];
+  const t1=Math.min(br*0.27,45000);
+  const drawn=[t1,br-t1,0,0,0,0];
+  // Notes accrue interest on the drawn balance but are NOT repaid from operating
+  // cashflow during the proving period. They either convert at a qualifying round
+  // (no cash impact) or are refinanced from PropCo's improved leasehold value
+  // around Year 4-5. The cashflow model below does not force a repayment.
+  let bo=0;const boA=[],bI=[],bR=[];
+  for(let y=0;y<6;y++){bo+=drawn[y];bI.push(bo*brr);bR.push(0);boA.push(bo);}
+  const rows=[];let cum=0;
+  for(let y=0;y<6;y++){
+    const ev=evM*ER[y],aR=ev*anc;
+    const tot=ev+aR+propNet;
+    const dc=(ev+aR)*cogs;
+    const sc=s1*SR[y],oc=o1*OR[y];
+    const rent=y===5?r6:0;
+    const net=tot-dc-sc-oc-capex[y]-rent-bI[y]-bR[y]+drawn[y];
+    cum+=net;
+    rows.push({y:y+1,pn:propNet,ev,aR,tot,dc,sc,oc,cap:capex[y],rent,dr:drawn[y],bi:bI[y],brp:bR[y],net,cum});
+  }
+  $('kPP').textContent=fmt(propNet);$('kPP').className='vl '+(propNet>0?'pos':'neg');
+  $('kEV').textContent=fmt(rows[3].tot);
+  const c5=rows[4].cum;$('kCU').textContent=fmt(c5);$('kCU').className='vl '+(c5>0?'pos':c5>-50000?'warn':'neg');
+  const y6=rows[5].net;$('kCL').textContent=fmt(y6);$('kCL').className='vl '+(y6>0?'pos':y6>-100000?'warn':'neg');
+
+  let h='<tr><th>£</th>'+rows.map(r=>'<th>Yr '+r.y+(r.y===6?' ⚠':'')+'</th>').join('')+'</tr>';
+  h+='<tr class="sec"><td colspan="7">PropCo income (OpCo 50% share)</td></tr>';
+  h+='<tr><td>PropCo net → OpCo</td>'+rows.map(r=>'<td class="pos">'+fmt(r.pn)+'</td>').join('')+'</tr>';
+  h+='<tr class="sec"><td colspan="7">OpCo events</td></tr>';
+  h+='<tr><td>Event revenue</td>'+rows.map(r=>'<td>'+(r.ev?fmt(r.ev):'—')+'</td>').join('')+'</tr>';
+  h+='<tr><td>Ancillary revenue</td>'+rows.map(r=>'<td>'+(r.aR?fmt(r.aR):'—')+'</td>').join('')+'</tr>';
+  h+='<tr><td>Direct costs</td>'+rows.map(r=>'<td class="'+(r.dc?'neg':'')+'">'+( r.dc?'−'+fmt(r.dc):'—')+'</td>').join('')+'</tr>';
+  h+='<tr class="sec"><td colspan="7">OpCo overhead</td></tr>';
+  h+='<tr><td>Staff</td>'+rows.map(r=>'<td class="neg">−'+fmt(r.sc)+'</td>').join('')+'</tr>';
+  h+='<tr><td>Fixed overheads</td>'+rows.map(r=>'<td class="neg">−'+fmt(r.oc)+'</td>').join('')+'</tr>';
+  h+='<tr><td>Capital works</td>'+rows.map(r=>'<td class="'+(r.cap?'neg':'')+'">'+( r.cap?'−'+fmt(r.cap):'—')+'</td>').join('')+'</tr>';
+  h+='<tr class="sec"><td colspan="7">Convertible notes</td></tr>';
+  h+='<tr class="br"><td>Drawn</td>'+rows.map(r=>'<td class="'+(r.dr?'pos':'')+'">'+( r.dr?'+'+fmt(r.dr):'—')+'</td>').join('')+'</tr>';
+  h+='<tr class="br"><td>Interest accrued</td>'+rows.map(r=>'<td class="neg">−'+fmt(r.bi)+'</td>').join('')+'</tr>';
+  h+='<tr class="br"><td>Notes outstanding (end of year)</td>'+rows.map((r,i)=>'<td>'+fmt(boA[i])+'</td>').join('')+'</tr>';
+  h+='<tr class="sec"><td colspan="7">Rent obligation</td></tr>';
+  h+='<tr><td>Head rent</td>'+rows.map(r=>'<td class="'+(r.rent?'neg':'')+'">'+( r.rent?'−'+fmt(r.rent):'—')+'</td>').join('')+'</tr>';
+  h+='<tr class="tot"><td>Net cashflow</td>'+rows.map(r=>'<td class="'+(r.net>=0?'pos':'neg')+'">'+fmt(r.net)+'</td>').join('')+'</tr>';
+  h+='<tr class="tot"><td>Cumulative</td>'+rows.map(r=>'<td class="'+(r.cum>=0?'pos':'neg')+'">'+fmt(r.cum)+'</td>').join('')+'</tr>';
+  $('cfTable').innerHTML=h;
+
+  const vd=$('verdict');
+  const notesAtEnd=boA[5];
+  if(y6>0&&c5>0)vd.textContent='Cumulative positive end Year 5 with the notes still outstanding at £'+Math.round(notesAtEnd/1000)+'k. The Year 6 rent is serviceable from trading. The decision before the cliff is about conversion (qualifying round) or refinancing the notes from PropCo — not about whether the business survives.';
+  else if(c5>0)vd.textContent='Cumulative positive through Year 5, but the Year 6 rent creates a deficit. Notes still outstanding at £'+Math.round(notesAtEnd/1000)+'k. The bounded option says: convert the notes at a qualifying round, refinance from PropCo, renegotiate the rent, or exit at improved leasehold value before the obligation begins.';
+  else if(c5>-50000)vd.textContent='Cumulative slightly negative end Year 5 with notes outstanding. Interest is being serviced from PropCo rent roll, but trading is not yet covering the full cost base. A pivot decision becomes pressing before Year 6.';
+  else vd.textContent='Cumulative deeply negative — the Recovery floor or a pivot applies. Tranches stop at any failed gate; the drawn amount is recoverable from PropCo refinancing, not from operating cashflow.';
+
+  drawChart(rows,boA);
+}
+function drawChart(rows,boA){
+  const svg=$('chart');
+  const W=740,H=290,pL=52,pR=10,pT=14,pB=28;
+  const allV=[...rows.map(r=>r.net),...rows.map(r=>r.cum),0];
+  let mn=Math.min(...allV),mx=Math.max(...allV);
+  const sp=mx-mn||1;mn-=sp*0.1;mx+=sp*0.1;
+  const xp=i=>pL+(i+0.5)*(W-pL-pR)/6;
+  const yp=v=>pT+(mx-v)*(H-pT-pB)/(mx-mn);
+  let s='';
+  for(let i=0;i<=5;i++){
+    const v=mn+(mx-mn)*i/5;
+    s+=`<line x1="${pL}" y1="${yp(v)}" x2="${W-pR}" y2="${yp(v)}" stroke="#E8E0C8" stroke-width="1"/><text x="${pL-4}" y="${yp(v)+4}" text-anchor="end" font-family="Josefin Sans" font-size="10" fill="#8A8570">${fmt(Math.round(v))}</text>`;
+  }
+  s+=`<line x1="${pL}" y1="${yp(0)}" x2="${W-pR}" y2="${yp(0)}" stroke="#9A937A" stroke-width="1.5"/>`;
+  const bw=40;
+  rows.forEach((r,i)=>{
+    const top=Math.min(yp(0),yp(r.net)),hh=Math.abs(yp(r.net)-yp(0));
+    s+=`<rect x="${xp(i)-bw/2}" y="${top}" width="${bw}" height="${Math.max(hh,1)}" fill="${r.net>=0?'#2F6B4F':'#A23B2E'}" opacity="${i===5?1:0.82}"/>`;
+    s+=`<text x="${xp(i)}" y="${H-8}" text-anchor="middle" font-family="Josefin Sans" font-size="11" fill="${i===5?'#A23B2E':'#22251F'}" font-weight="${i===5?700:400}">Yr ${i+1}${i===5?' ⚠':''}</text>`;
+  });
+  let p='M';rows.forEach((r,i)=>{p+=` ${i?'L':''}${xp(i)} ${yp(r.cum)}`;});
+  s+=`<path d="${p}" fill="none" stroke="#C2A14D" stroke-width="3"/>`;
+  rows.forEach((r,i)=>{s+=`<circle cx="${xp(i)}" cy="${yp(r.cum)}" r="4" fill="#C2A14D" stroke="#FFFDF6" stroke-width="1.5"/>`;});
+  let bp='';boA.forEach((b,i)=>{if(b>0){const by=yp(-b);bp+=(bp===''?`M ${xp(i)} ${by}`:` L ${xp(i)} ${by}`);}});
+  if(bp)s+=`<path d="${bp}" fill="none" stroke="#26415E" stroke-width="2" stroke-dasharray="6 4"/>`;
+  s+=`<rect x="${pL+4}" y="${pT}" width="10" height="10" fill="#2F6B4F"/><text x="${pL+18}" y="${pT+9}" font-family="Josefin Sans" font-size="10" fill="#22251F">Net cashflow</text>`;
+  s+=`<line x1="${pL+126}" y1="${pT+5}" x2="${pL+146}" y2="${pT+5}" stroke="#C2A14D" stroke-width="3"/><text x="${pL+150}" y="${pT+9}" font-family="Josefin Sans" font-size="10" fill="#22251F">Cumulative</text>`;
+  s+=`<line x1="${pL+232}" y1="${pT+5}" x2="${pL+252}" y2="${pT+5}" stroke="#26415E" stroke-width="2" stroke-dasharray="5 3"/><text x="${pL+256}" y="${pT+9}" font-family="Josefin Sans" font-size="10" fill="#22251F">Notes outstanding</text>`;
+  svg.innerHTML=s;
+}
+recalc();
+</script>
+
+
+</body></html>
